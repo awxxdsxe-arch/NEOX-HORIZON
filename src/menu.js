@@ -468,7 +468,28 @@ export class Menu {
       this.build();app.audio.cue('tap');return
     }
     if(name==='openworld'){
-      window.open('https://starknightt.github.io/ocean-drive/','_blank','noopener,noreferrer')
+      this.close()
+      const layer=document.createElement('section')
+      layer.id='neox-open-world'
+      layer.style.cssText='position:fixed;inset:0;z-index:99999;background:#080d10;display:flex;flex-direction:column'
+      const bar=document.createElement('div')
+      bar.style.cssText='height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#111a20;color:#fff;font:600 13px system-ui'
+      const title=document.createElement('span')
+      title.textContent='NEOX HORIZON  /  OCEAN DRIVE OPEN WORLD'
+      const exit=document.createElement('button')
+      exit.type='button'
+      exit.textContent='BACK TO NEOX'
+      exit.style.cssText='border:1px solid #ffffff55;border-radius:6px;background:#202d34;color:#fff;padding:8px 14px;font:600 12px system-ui;cursor:pointer'
+      exit.addEventListener('click',()=>layer.remove())
+      bar.append(title,exit)
+      const frame=document.createElement('iframe')
+      frame.title='Ocean Drive open-world driving map'
+      frame.src='https://starknightt.github.io/ocean-drive/'
+      frame.allow='fullscreen; autoplay; gamepad'
+      frame.referrerPolicy='strict-origin-when-cross-origin'
+      frame.style.cssText='border:0;display:block;flex:1;width:100%;background:#080d10'
+      layer.append(bar,frame)
+      document.body.append(layer)
       return
     }
     app.audio.cue('confirm')
