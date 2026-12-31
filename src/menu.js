@@ -484,7 +484,7 @@ export class Menu {
       bar.append(title,exit)
       const frame=document.createElement('iframe')
       frame.title='Ocean Drive open-world driving map'
-      frame.src=new URL('./ocean-drive/index.html',document.baseURI).href
+      frame.src=new URL('./ocean-drive/index.html?quality=low&people=procedural',document.baseURI).href
       frame.allow='fullscreen; autoplay; gamepad'
       frame.referrerPolicy='strict-origin-when-cross-origin'
       frame.style.cssText='border:0;display:block;flex:1;width:100%;background:#080d10'
